@@ -6,12 +6,10 @@ import org.pnfolder.pnlibrary.api.diagnostics.report.DiagnosticContainer;
 import org.pnfolder.pnlibrary.api.logging.MessageBox;
 import org.pnfolder.pnlibrary.api.plugin.ModuleContext;
 import org.pnfolder.pnlibrary.api.plugin.PluginRegistration;
-import org.pnfolder.pnlibrary.api.remote.PolicyErrorAction;
+import org.pnfolder.pnlibrary.api.remote.result.PolicyErrorAction;
 import org.pnfolder.pnlibrary.api.remote.RemotePolicySettings;
 import org.pnfolder.pnlibrary.api.runtime.PnLibrary;
-import org.pnfolder.pnlibrary.api.runtime.PnLibraryIdentity;
 import org.pnfolder.pnlibrary.api.runtime.PnLibraryProvider;
-import org.pnfolder.pnlibrary.api.updates.product.UpdateChannel;
 import org.pnfolder.pnlibrary.api.updates.UpdateRegistration;
 import org.pnfolder.pnlibrary.api.updates.state.UpdateSnapshot;
 
@@ -22,7 +20,7 @@ import java.util.logging.Level;
 /** Managed pnLibrary integration loaded only after the dependency is enabled. */
 public final class PnLibraryRuntime {
 
-    public static final String MINIMUM_VERSION = "0.1.0-dev.6";
+    public static final String MINIMUM_VERSION = "0.1.0-dev.7";
     private static final String MODULE_ID = "pnbans";
     private static final int BSTATS_PROJECT_ID = 32598;
     private static final String FASTSTATS_TOKEN = "981b88f95acc36635869f80c9582efd2";
@@ -61,7 +59,6 @@ public final class PnLibraryRuntime {
                     .remotePolicy(RemotePolicySettings.builder()
                             .source(POLICY_SOURCE)
                             .onError(PolicyErrorAction.KEEP_RUNNING)
-                            .support(PnLibraryIdentity.SUPPORT_URL)
                             .build())
                     .metrics(metrics -> metrics
                             .bStats(BSTATS_PROJECT_ID).fastStats(FASTSTATS_TOKEN)
@@ -73,8 +70,6 @@ public final class PnLibraryRuntime {
                                     .build())
                             .build())
                     .updates("pnFolder", "pnBans", updater -> updater
-                            .channel(UpdateChannel.STABLE)
-                            .automaticDownload(false)
                             .artifact("(?i)^pnBans-[0-9].*\\.jar$", 21)));
             Log.bind(owner, module);
             Tasks.bind(module);
