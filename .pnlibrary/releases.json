@@ -3,6 +3,29 @@
   "product": "pnbans",
   "releases": [
     {
+      "version": "1.1.2",
+      "channel": "stable",
+      "description": "Переход на pnLibrary 0.1.0-dev.7 (API 3): нужна новая библиотека; плагин не будет обновляться на старой.",
+      "changelogUrl": "https://github.com/PnFolder/pnBans/blob/main/.pnlibrary/changelogs/1.1.2.md",
+      "publishedAt": "2026-11-28T17:19:26Z",
+      "api": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "artifacts": [
+        {
+          "file": "pnBans-1.1.2.jar",
+          "platform": "BUKKIT",
+          "java": {
+            "minimum": 21
+          },
+          "url": "https://github.com/PnFolder/pnBans/releases/download/v1.1.2/pnBans-1.1.2.jar",
+          "sha256": "3907ab3a024084f19131a915ae2e9073bceaddf18c9ee22e56a1e1bef864f7e8",
+          "size": 21851354
+        }
+      ]
+    },
+    {
       "version": "1.1.0",
       "channel": "stable",
       "description": "Переход на pnLibrary 0.1.0-dev.6 (API 2): нужна новая библиотека.",
