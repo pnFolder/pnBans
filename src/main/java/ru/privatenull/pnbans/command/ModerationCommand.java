@@ -326,9 +326,10 @@ public final class ModerationCommand implements CommandExecutor, TabCompleter {
         }
         Player online = Bukkit.getPlayerExact(args[0]);
         if (online != null) return new Target(online.getUniqueId(), online.getName());
-        OfflinePlayer offline = Bukkit.getOfflinePlayer(args[0]);
+        // Только из кэша: Bukkit.getOfflinePlayer(String) для незнакомого ника ходит в Mojang прямо в основном потоке.
+        OfflinePlayer offline = Bukkit.getOfflinePlayerIfCached(args[0]);
         // An unrecognized name has no reliable UUID yet; the name remains the enforcement key until first login.
-        return new Target(offline.hasPlayedBefore() ? offline.getUniqueId() : null, args[0]);
+        return new Target(offline != null && offline.hasPlayedBefore() ? offline.getUniqueId() : null, args[0]);
     }
 
     private boolean canPunish(CommandSender sender, Target target) {
