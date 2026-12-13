@@ -170,7 +170,11 @@ public final class PunishmentService {
     }
 
     private boolean targets(Punishment punishment, UUID uuid, String name) {
-        if (uuid != null && uuid.equals(punishment.targetUuid())) return true;
+        UUID target = punishment.targetUuid();
+        if (uuid != null && target != null) {
+            // UUID известны с обеих сторон: ник мог достаться другому игроку после переименования, по нему не банить.
+            return uuid.equals(target);
+        }
         return punishment.targetName().equalsIgnoreCase(name);
     }
 
